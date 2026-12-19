@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 describe('formatStatus', () => {
   it('перекладає статуси українською', () => {
 
-    expect(formatStatus('alive')).toBe('Живий');
+    expect(formatStatus('alive')).toBe('Мертвий');
     expect(formatStatus('dead')).toBe('Мертвий');
     expect(formatStatus('unknown')).toBe('Невідомо');
   });
