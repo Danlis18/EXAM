@@ -1,16 +1,18 @@
-# React + Vite
+[![CI/CD](https://github.com/Danlis18/EXAM/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Danlis18/EXAM/actions/workflows/ci-cd.yml)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Застосунок на React, який показує персонажів «Рік і Морті». Є пошук за іменем, фільтр за статусом і перехід між сторінками.
 
-Currently, two official plugins are available:
+## Сайт
+- GitHub Pages: https://danlis18.github.io/EXAM/
+- Render: https://exam-react-7uew.onrender.com/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Запуск
+    cd my-app
+    npm install
+    npm run dev
 
-## React Compiler
+## Тести
+    npm run test:run
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## CI/CD
+    Після кожного push і pull request у `main` запускаються lint, тести та збірка. Якщо все зелене, push у `main` публікує сайт.
