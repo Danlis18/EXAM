@@ -35,7 +35,7 @@ function App() {
       } 
       catch {
         if (!cancelled) {
-          setError('Не вдалося завантажити персонажів');
+          setError('Не вдалося завантажити персонажів. Зачекайте 10 секунд і спробуйте ще раз');
           setLoading(false);
         }
       }

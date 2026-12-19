@@ -6,14 +6,14 @@ on:
   pull_request:
     branches: [main]
 
-# проєкт лежить у папці my-app, тому команди запускаємо там
-defaults:
-  run:
-    working-directory: my-app
-
 jobs:
   check:
     runs-on: ubuntu-latest
+
+    # проєкт лежить у папці my-app, тому команди запускаємо там
+    defaults:
+      run:
+        working-directory: my-app
 
     steps:
       - name: Get source code
@@ -61,3 +61,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  deploy-render:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render deploy hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Secret RENDER_DEPLOY_HOOK is not set"
+            exit 1
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK"
